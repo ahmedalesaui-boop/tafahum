@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24152d">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="التفاهم">
+<title>مساحة التفاهم الزوجي</title>
+<style>
+:root{--bg:#100d16;--panel:#201a29;--panel2:#2b2237;--ink:#fff7fb;--muted:#c9b9ce;--pink:#e9a6c5;--violet:#c69be4;--line:#493950}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button{touch-action:manipulation}body{margin:0;background:radial-gradient(ellipse at 85% 0,#422747 0,transparent 35%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{text-align:center;padding:38px 18px 28px;border-bottom:1px solid var(--line)}.tag{display:inline-block;border:1px solid #916783;border-radius:30px;padding:6px 13px;color:#ffd9e9;font-size:12px}
+h1{font-size:clamp(27px,5vw,43px);margin:14px 0 8px}header p{max-width:680px;margin:auto;color:var(--muted);line-height:1.9}
+.wrap{max-width:1200px;margin:auto;padding:22px 16px 56px}.notice{background:#2a2033;border:1px solid #694c70;border-radius:15px;padding:13px 16px;color:#f2ddec;line-height:1.9;font-size:13px;margin-bottom:18px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px}.search,button{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:12px 14px}.search{width:100%;outline:none}.search:focus{border-color:var(--pink)}button{cursor:pointer}button.primary,.filter.active{background:linear-gradient(120deg,#995c87,#76518f);border-color:transparent}
+.filters{display:flex;gap:8px;overflow:auto;padding:14px 0}.filter{white-space:nowrap;font-size:13px}.stats{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin:5px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.visual{height:130px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 45%,#66445f,#30233b 72%)}.visual svg{width:100px;height:90px}.num{position:absolute;top:9px;right:9px;background:#17111dcc;padding:4px 8px;border-radius:20px;font-size:11px}.heart{position:absolute;top:7px;left:7px;padding:5px 9px;background:#17111dcc;border:0;font-size:18px}.heart.on{color:#ff9fc9}
+.meta{padding:11px;cursor:pointer}.meta b{font-size:14px}.meta small{display:block;color:var(--muted);margin-top:5px;line-height:1.6}.empty{display:none;text-align:center;color:var(--muted);padding:45px}
+.footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.9;margin-top:30px}
+.modal{position:fixed;inset:0;background:#08060bdd;display:none;place-items:center;padding:16px;z-index:4}.modal.show{display:grid}.dialog{max-width:490px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.dialog .visual{height:210px;border-radius:14px;margin:14px 0}.dialog p{color:var(--muted);line-height:1.9}.dialog h2{margin:10px 0}.close{float:left}
+@media(max-width:650px){.tools{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual{height:112px}.wrap{padding-inline:12px}}
+</style>
+</head>
+<body>
+<header><span class="tag">مساحة خاصة للبالغين · 18+</span><h1>مساحة التفاهم الزوجي</h1><p>مكتبة تفاعلية تساعد الزوجين على الحوار والراحة والتقارب، بواجهة عربية بسيطة وخاصة.</p></header>
+<main class="wrap">
+<div class="notice"><b>تنبيه بشأن المحتوى:</b> تتضمن هذه النسخة 500 بطاقة توعوية ومعاينات رمزية غير صريحة، وليست 500 صورة فوتوغرافية أو رسومات تفصيلية للوضعيات الجنسية. الأولوية للتراضي والراحة والخصوصية، ويمكن استخدام البحث للوصول إلى الموضوع المطلوب.</div>
+<div class="tools">
+<input id="search" class="search" type="search" placeholder="ابحث بعنوان البطاقة أو موضوعها…">
+<button id="favToggle">♥ المفضلة فقط</button><button id="random" class="primary">اقتراح عشوائي</button>
+</div>
+<nav class="filters" id="filters" aria-label="تصنيفات المكتبة"></nav>
+<div class="stats"><span id="shown">يعرض 500 بطاقة</span><span>الإجمالي: <b>500</b></span></div>
+<section class="grid" id="grid"></section><div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>
+<div class="footer">تحدثا بصراحة عن الرغبات والحدود، ولا تفترضا الموافقة دون سؤال واضح. توقّفا عند الألم أو الانزعاج، واطلبا المشورة الطبية عند الحاجة.<br>المفضلة محفوظة محلياً في هذا المتصفح فقط.</div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="dialog"><button class="close" id="close">إغلاق ✕</button><div id="modalContent"></div></div></div>
+<script>
+const groups = [
+{cat:'الحوار والتراضي',topics:['فتح حوار هادئ','التعبير عن الرغبات','تحديد الحدود الشخصية','طلب الموافقة بوضوح','احترام الرفض','الاتفاق على كلمة للتوقف','مراجعة التوقعات','الاستماع دون مقاطعة','التعبير عن الامتنان','مناقشة المخاوف']},
+{cat:'التهيئة العاطفية',topics:['وقت هادئ معاً','موعد منزلي بسيط','رسالة محبة','تبادل كلمات التقدير','إبعاد المشتتات','الاهتمام بالمزاج','التدرج في التقارب','الضحك والمرح','التواصل البصري','التعبير عن الحنان']},
+{cat:'الراحة والبيئة',topics:['اختيار غرفة مريحة','ضبط درجة الحرارة','إضاءة هادئة','ترتيب الوسائد','اختيار أغطية مريحة','توفير الخصوصية','إيقاف التنبيهات','اختيار وقت مناسب','تهوية المكان','تجهيز الماء قريباً']},
+{cat:'التقارب واللمسات',topics:['مسك اليدين','العناق المريح','التدليك غير العلاجي','القرب الجسدي المتفق عليه','الجلوس متقاربين','لمسات لطيفة متبادلة','التوقف للسؤال عن الراحة','تغيير الإيقاع حسب التفضيل','التعبير عن الإحساس','احترام الحساسية الجسدية']},
+{cat:'الصحة والسلامة',topics:['التوقف عند الألم','مراعاة الإرهاق','النظافة الشخصية','الاهتمام بالصحة الجنسية','استخدام وسائل الوقاية المناسبة','استشارة الطبيب عند الأعراض','مراعاة الأدوية والحالات الصحية','تجنب الضغط والإكراه','معرفة علامات الانزعاج','طلب المساعدة الطبية عند اللزوم']},
+{cat:'التجديد المشترك',topics:['اقتراح فكرة جديدة','تبادل اختيار النشاط','تغيير أجواء الموعد','تجربة موسيقى هادئة','إعداد مفاجأة بسيطة','مناقشة ما أعجبكما','تجربة نشاط رومانسي','التخطيط لوقت خاص','تجديد الروتين باتفاق','تقييم التجربة بلطف']},
+{cat:'الخصوصية والثقة',topics:['حفظ أسرار العلاقة','عدم التصوير دون موافقة','حماية الهاتف والبيانات','احترام الخصوصية الرقمية','عدم مشاركة التفاصيل','بناء الثقة المتبادلة','تجنب المقارنة بالآخرين','احترام الاختلاف','الصدق في الحوار','معالجة الخلاف بهدوء']},
+{cat:'ما بعد التقارب',topics:['السؤال عن الشعور','تبادل كلمات لطيفة','الاهتمام بالراحة','شرب الماء','التعبير عن التقدير','مناقشة أي انزعاج','منح مساحة شخصية','التأكد من الرضا','التواصل في اليوم التالي','الاتفاق على ما يناسبكما']},
+{cat:'التفاهم طويل الأمد',topics:['مراجعة التوقعات دورياً','مناقشة تغير الرغبات','تقبل اختلاف الاحتياجات','تخصيص وقت للحوار','التعامل مع ضغوط الحياة','طلب دعم مختص عند الحاجة','تقوية الصداقة الزوجية','الاحتفاء بالتقدم','حل الخلافات باحترام','المحافظة على المودة']},
+{cat:'أفكار رومانسية',topics:['عشاء منزلي','رسالة مكتوبة','نزهة قصيرة','مشاهدة فيلم معاً','تحضير مشروب مفضل','هدية رمزية','رقصة هادئة','جلسة حديث بلا هواتف','استرجاع ذكرى جميلة','التخطيط لمفاجأة مشتركة']}
+];
+const accents=['الأساسية','للمبتدئين','بهدوء','في أجواء منزلية','بعد يوم طويل'];
+const data=[];
+groups.forEach((g,gi)=>g.topics.forEach((t,ti)=>accents.forEach((a,ai)=>{
+const id=data.length+1;
+data.push({id,cat:g.cat,title:`${t} — ${a}`,desc:`اجعلا «${t}» موضوعاً للتفاهم المشترك. تحدثا عما يناسب كليكما، واتفقا على الحدود والتوقعات دون ضغط. تذكرا أن لكل طرف الحق في التوقف أو تغيير رأيه في أي وقت.`});
+})));
+const palettes=[['#f5c6dc','#d9b8ee'],['#edc5ae','#e7a6c6'],['#d7c1ee','#f0c7d9'],['#f1d0a9','#d9b8ee'],['#e9a6c5','#b9c5ef']];
+const saved=new Set(JSON.parse(localStorage.getItem('married-gallery-favs')||'[]'));
+let active='الكل',onlyFav=false;
+const filters=document.getElementById('filters'),grid=document.getElementById('grid');
+function art(i){const p=palettes[i%palettes.length],shift=(i%5)*3;return `<svg viewBox="0 0 120 100" fill="none" aria-hidden="true"><circle cx="${42+shift}" cy="30" r="13" fill="${p[0]}"/><circle cx="${78-shift}" cy="30" r="13" fill="${p[1]}"/><path d="M20 83c1-23 10-36 22-36s21 13 22 36M56 83c1-23 10-36 22-36s21 13 22 36" stroke="#f7d9e8" stroke-width="8" stroke-linecap="round"/><path d="M51 56l9 8 9-8" stroke="#e9a6c5" stroke-width="4" stroke-linecap="round"/></svg>`}
+function saveFavs(){localStorage.setItem('married-gallery-favs',JSON.stringify([...saved]))}
+function renderFilters(){const cats=['الكل',...groups.map(g=>g.cat)];filters.innerHTML=cats.map(c=>`<button class="filter ${active===c?'active':''}" data-cat="${c}">${c}</button>`).join('');filters.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();render()})}
+function render(){const q=document.getElementById('search').value.trim().toLowerCase();const list=data.filter(x=>(active==='الكل'||x.cat===active)&&(!onlyFav||saved.has(x.id))&&(!q||String(x.id).includes(q)||x.cat.toLowerCase().includes(q)||x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)));grid.innerHTML=list.map(x=>`<article class="card"><div class="visual"><span class="num">#${String(x.id).padStart(3,'0')}</span><button class="heart ${saved.has(x.id)?'on':''}" aria-label="إضافة إلى المفضلة" data-heart="${x.id}">${saved.has(x.id)?'♥':'♡'}</button>${art(x.id)}</div><div class="meta" data-open="${x.id}"><b>${x.title}</b><small>${x.cat}</small></div></article>`).join('');document.getElementById('shown').textContent=`يعرض ${list.length} من 500 بطاقة`;document.getElementById('empty').style.display=list.length?'none':'block';grid.querySelectorAll('[data-heart]').forEach(b=>b.onclick=()=>{const id=+b.dataset.heart;saved.has(id)?saved.delete(id):saved.add(id);saveFavs();render()});grid.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCard(+b.dataset.open))}
+function openCard(id){const x=data[id-1];document.getElementById('modalContent').innerHTML=`<span class="tag">${x.cat}</span><h2 id="detailTitle">${x.title}</h2><div class="visual">${art(x.id)}</div><p>${x.desc}</p><button class="${saved.has(id)?'primary':''}" id="modalFav">${saved.has(id)?'إزالة من المفضلة':'إضافة إلى المفضلة ♥'}</button>`;document.getElementById('modalFav').onclick=()=>{saved.has(id)?saved.delete(id):saved.add(id);saveFavs();openCard(id);render()};document.getElementById('modal').classList.add('show')}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('favToggle').onclick=()=>{onlyFav=!onlyFav;document.getElementById('favToggle').classList.toggle('primary',onlyFav);render()};
+document.getElementById('random').onclick=()=>{const list=data.filter(x=>active==='الكل'||x.cat===active);openCard(list[Math.floor(Math.random()*list.length)].id)};
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('show')});
+renderFilters();render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
